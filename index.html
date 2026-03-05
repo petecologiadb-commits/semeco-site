@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XII SEMECO - Inscrições Abertas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* PALETA DE CORES OFICIAL DA SEMECO */
+        :root {
+            --terra-seca: #4A2E1B;    
+            --barro-laranja: #D46A2A; 
+            --verde-mandacaru: #3A5A30; 
+            --areia-clara: #F7F3EE;   
+            --areia-escura: #E8DFD3;
+            --branco: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, var(--terra-seca) 0%, #2A1A0F 100%);
+            font-family: 'Outfit', sans-serif;
+            color: var(--terra-seca);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--areia-clara);
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 85vh;
+            position: relative;
+        }
+
+        /* NAVEGAÇÃO */
+        nav {
+            display: flex; background: var(--branco); padding: 10px 20px 0 20px;
+            border-bottom: 2px solid var(--areia-escura); overflow-x: auto; gap: 10px;
+        }
+        nav button {
+            flex: 1; padding: 18px 20px; border: none; background: none; cursor: pointer;
+            font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;
+            color: #A09385; transition: all 0.4s; border-radius: 12px 12px 0 0; position: relative;
+            min-width: 130px;
+        }
+        nav button::after {
+            content: ''; position: absolute; bottom: -2px; left: 50%; width: 0; height: 3px;
+            background: var(--barro-laranja); transition: all 0.3s; transform: translateX(-50%);
+        }
+        nav button:hover { color: var(--terra-seca); background: rgba(212, 106, 42, 0.03); }
+        nav button.active { color: var(--barro-laranja); background: rgba(212, 106, 42, 0.08); }
+        nav button.active::after { width: 100%; }
+
+        /* CONTEÚDO */
+        .content-section {
+            padding: 50px; display: none; animation: slideUpFade 0.5s forwards; flex: 1; overflow-y: auto;
+        }
+        .content-section.active { display: block; }
+
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px; color: var(--terra-seca); line-height: 1.2; }
+        h2 span { color: var(--barro-laranja); font-style: italic; }
+        p { margin-bottom: 15px; line-height: 1.7; color: #5A4A3C; font-size: 1.05rem; }
+
+        /* FORMULÁRIO E PAGAMENTO */
+        .payment-card {
+            background: var(--branco); border-radius: 20px; padding: 30px; text-align: center;
+            border: 2px solid var(--barro-laranja); margin: 30px 0; box-shadow: 0 10px 25px rgba(212, 106, 42, 0.1);
+        }
+        .pix-box {
+            background: #f4f4f4; border: 2px dashed #ccc; padding: 15px; border-radius: 10px;
+            font-family: monospace; font-size: 1.2rem; margin: 15px 0; color: #333; word-break: break-all;
+            user-select: all; cursor: pointer;
+        }
+        
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ccc;
+            font-family: 'Outfit', sans-serif; font-size: 1rem; background: var(--branco);
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--verde-mandacaru); outline: none; }
+
+        /* CAIXAS DE DESTAQUE */
+        .highlight-box {
+            background: rgba(58, 90, 48, 0.05); padding: 20px; border-radius: 12px;
+            border: 2px solid var(--verde-mandacaru); margin-bottom: 25px;
+        }
+
+        .btn-submit {
+            display: inline-block; background: var(--verde-mandacaru); color: var(--branco);
+            padding: 20px 45px; border-radius: 50px; border: none; font-weight: 700; cursor: pointer;
+            font-size: 1.1rem; text-transform: uppercase; width: 100%; margin-top: 15px; transition: 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(58, 90, 48, 0.4); background: #2E4726; }
+
+        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .price-box { background: var(--areia-clara); padding: 20px; border-radius: 15px; border: 1px solid var(--areia-escura); }
+
+        @media (max-width: 768px) {
+            .content-section { padding: 30px 20px; }
+            h2 { font-size: 1.8rem; }
+            .price-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="portal-container">
+    <nav>
+        <button onclick="openTab(event, 'intro')">O Evento</button>
+        <button onclick="openTab(event, 'program')">Programação</button>
+        <button class="active" onclick="openTab(event, 'pay')">Inscrições</button>
+        <button onclick="openTab(event, 'faq')">Dúvidas</button>
+    </nav>
+
+    <div id="intro" class="content-section">
+        <h2>Muito além da seca, a <span>vida que pulsa.</span></h2>
+        <p>A XII SEMECO convida você a explorar as estratégias adaptativas e a resiliência no semiárido brasileiro. Sendo um bioma 100% nacional, a Caatinga se destaca por suas relações ecológicas e características únicas.</p>
+        <p><strong>Desejamos um excelente evento a todos! Convide seus amigos, forme sua "Casadinha" e venha desbravar a ciência da Caatinga conosco.</strong></p>
+    </div>
+
+    <div id="program" class="content-section">
+        <h2>Cronograma <span>Científico</span></h2>
+        <p><strong>28 de Abril:</strong> Abertura Oficial, Mesa de Clima e Solos, Mesa de Bioeconomia.</p>
+        <p><strong>29 de Abril:</strong> Ictiofauna da Caatinga, Palestra Magna sobre Gestão do Semiárido (CIEA/PE), Minicursos.</p>
+        <p><strong>30 de Abril:</strong> Palestra de Economia, Mesa de Mudanças Climáticas (Planta-Polinizador) e Encerramento.</p>
+    </div>
+
+    <div id="pay" class="content-section active">
+        <h2 style="font-size: 1.8rem; text-transform: uppercase;">XII Semana da Ecologia (SEMECO) <br><span>BIOMA CAATINGA</span></h2>
+        <h3 style="color: var(--verde-mandacaru); margin-bottom: 20px;">O PODER DA RESILIÊNCIA ESTÁ AQUI! 🌵🔥</h3>
+        
+        <p>Garanta seu certificado com carga horária oficial (mínimo de 75% de presença exigido).</p>
+
+        <div class="payment-card">
+            <h3 style="color: var(--terra-seca);">💰 VALORES IMBATÍVEIS</h3>
+            
+            <div class="price-grid">
+                <div class="price-box">
+                    <span style="display: block; font-weight: 700; color: #777;">INDIVIDUAL</span>
+                    <span style="font-size: 2rem; font-weight: 700; color: var(--verde-mandacaru);">R$ 15,00</span>
+                </div>
+                <div class="price-box" style="border: 2px solid var(--barro-laranja); background: rgba(212, 106, 42, 0.05);">
+                    <span style="display: block; font-weight: 700; color: #777;">CASADINHA (2 Pessoas)</span>
+                    <span style="font-size: 2rem; font-weight: 700; color: var(--barro-laranja);">R$ 20,00</span>
+                    <span style="display: block; font-size: 0.8rem; color: var(--barro-laranja); font-weight: 600;">(Aproveite o desconto!)</span>
+                </div>
+            </div>
+
+            <p style="color: #D32F2F; font-weight: 800; margin-top: 15px;">⚠️ VAGAS LIMITADAS! Pagamento exclusivo via PIX!</p>
+            <p style="font-size: 0.9rem; margin-top: 5px;"><strong>PASSO 1:</strong> Copie a chave abaixo e realize o pagamento no seu banco.</p>
+            
+            <div class="pix-box" title="Clique para selecionar a chave">
+                a198c321-f726-4077-8e1e-644290074728
+            </div>
+            <p style="font-size: 0.8rem; color: #666;"><strong>PASSO 2:</strong> Salve o comprovante. Você precisará anexá-lo ao final da inscrição.</p>
+        </div>
+
+        <h3 style="color: var(--terra-seca); margin: 40px 0 20px 0; border-bottom: 2px solid var(--areia-escura); padding-bottom: 10px;">Ficha Oficial para Certificado</h3>
+        
+        <form action="mailto:petecologia.db@ufrpe.br?subject=Inscrição%20XII%20SEMECO%20-%20Comprovante%20em%20Anexo" method="post" enctype="text/plain">
+            
+            <div class="highlight-box" style="background: rgba(212, 106, 42, 0.05); border-color: var(--barro-laranja);">
+                <h4 style="color: var(--barro-laranja); margin-bottom: 15px;">📄 Dados para Emissão do Certificado</h4>
+                <div class="form-group">
+                    <label>Nome Completo * <span style="font-weight: 400; font-size: 0.8rem;">(Exatamente como sairá no certificado)</span></label>
+                    <input type="text" name="Nome_Certificado" required placeholder="Digite seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label>CPF * <span style="font-weight: 400; font-size: 0.8rem;">(Obrigatório para o registro do certificado)</span></label>
+                    <input type="text" name="CPF" required placeholder="000.000.000-00">
+                </div>
+                <div class="form-group">
+                    <label>E-mail * <span style="font-weight: 400; font-size: 0.8rem;">(Para onde enviaremos o certificado e comunicações)</span></label>
+                    <input type="email" name="Email" required placeholder="seu@email.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Vínculo Institucional *</label>
+                <select name="Vinculo" required>
+                    <option value="" disabled selected>Selecione uma opção...</option>
+                    <option value="Graduacao_UFRPE">Estudante de Graduação na UFRPE</option>
+                    <option value="Pos_UFRPE">Estudante de Pós-Graduação na UFRPE</option>
+                    <option value="Servidor_UFRPE">Servidor(a) UFRPE (Docente ou Técnico Administrativo)</option>
+                    <option value="Estudante_Externa">Estudante de outra Instituição de Ensino Superior</option>
+                    <option value="Pesquisador_Externa">Professor(a) ou Pesquisador(a) de outra Instituição</option>
+                    <option value="Publico_Geral">Profissional / Público Geral</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Qual seu curso / área de atuação? *</label>
+                <input type="text" name="Curso_Area" required placeholder="Ex: Agronomia, Zootecnia, Biologia...">
+            </div>
+
+            <div class="form-group">
+                <label>Você possui alguma necessidade de acessibilidade para participar do evento?</label>
+                <input type="text" name="Acessibilidade" placeholder="Se sim, descreva aqui. Se não, deixe em branco.">
+            </div>
+
+            <div class="form-group" style="background: var(--branco); padding: 20px; border-radius: 10px; border: 1px dashed #ccc;">
+                <label style="color: var(--terra-seca);">Opção Casadinha (R$ 20,00)</label>
+                <p style="font-size: 0.85rem; margin-bottom: 10px; color: #666;">Se você escolheu a Casadinha, insira os dados do(a) outro(a) participante para o certificado dele(a):</p>
+                <textarea name="Casadinha_Dados" rows="3" placeholder="Nome Completo, CPF, Celular e E-mail do acompanhante"></textarea>
+            </div>
+
+            <div class="highlight-box">
+                <h4 style="color: var(--verde-mandacaru); margin-bottom: 10px;">✅ Validação do Pagamento</h4>
+                <div class="form-group">
+                    <label>ID da Transação PIX <span style="font-weight: 400; font-size: 0.8rem;">(Opcional, mas agiliza a verificação)</span></label>
+                    <input type="text" name="ID_Transacao_PIX" placeholder="Código gerado no seu recibo PIX">
+                </div>
+                <p style="font-size: 0.9rem; color: #D32F2F; font-weight: 700; text-align: center; margin-top: 15px;">
+                    ATENÇÃO: É OBRIGATÓRIO anexar o print/PDF do comprovante PIX no e-mail que será aberto ao clicar no botão abaixo.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Como você ficou sabendo da XII Semana da Ecologia?</label>
+                <select name="Como_Soube">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Instagram">Instagram do PET Ecologia</option>
+                    <option value="WhatsApp">Grupos de WhatsApp</option>
+                    <option value="Amigos">Indicação de amigos/professores</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Gerar E-mail de Inscrição</button>
+            <p style="text-align: center; font-size: 0.85rem; margin-top: 15px; color: #555;">
+                Ao clicar, seu aplicativo de e-mail abrirá. <strong>Lembre-se de anexar o comprovante do PIX antes de enviar!</strong>
+            </p>
+        </form>
+    </div>
+
+    <div id="faq" class="content-section">
+        <h2>Fale <span>Conosco</span></h2>
+        
+        <div style="background: var(--branco); padding: 30px; border-radius: 15px; border-left: 5px solid var(--verde-mandacaru); margin-bottom: 30px;">
+            <h3 style="color: var(--terra-seca); margin-bottom: 10px;">Tem alguma dúvida sobre a inscrição ou o evento?</h3>
+            <p style="font-size: 1.1rem; color: #555;">Mande uma mensagem direta para a nossa equipe oficial de organização.</p>
+            <p style="font-size: 1.2rem; font-weight: 700; color: var(--barro-laranja); margin-top: 15px;">✉️ petecologia.db@ufrpe.br</p>
+        </div>
+
+        <h4 style="color: var(--terra-seca); margin-bottom: 10px;">Como garanto meu certificado?</h4>
+        <p style="font-size: 0.95rem; margin-bottom: 20px;">O certificado será emitido utilizando os dados fornecidos na inscrição (Nome e CPF). É obrigatório ter presença mínima de 75% nas atividades da SEMECO.</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, content, tablinks;
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) { content[i].classList.remove("active"); }
+        tablinks = document.getElementsByTagName("button");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
